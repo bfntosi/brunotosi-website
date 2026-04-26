@@ -20,7 +20,7 @@ export default function Contact() {
             bfntosi@gmail.com
           </a>
           <a
-            href="https://www.linkedin.com/in/brunotosi"
+            href="https://www.linkedin.com/in/bruno-ftosi/"
             target="_blank"
             rel="noopener noreferrer"
             className="border border-slate-600 text-slate-300 px-8 py-3 text-sm font-semibold tracking-wide hover:border-accent hover:text-accent transition-all duration-200"
