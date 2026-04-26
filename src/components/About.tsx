@@ -7,7 +7,7 @@ export default function About() {
         </p>
         <div className="space-y-7 text-slate-600 text-lg leading-relaxed">
           <p>
-            My career started in Brazil, working on government data systems—large,
+            My career started in Brazil, working on government data systems: large,
             often rigid infrastructure that touched millions of people. From there I
             moved into construction project management, where decisions get made fast
             and the margin for error is thin. Real estate followed: transactions,
@@ -18,7 +18,7 @@ export default function About() {
           </p>
           <p>
             The thread running through all of it is the same. Institutions and
-            systems are built to serve people—and somewhere along the way, many of
+            systems are built to serve people, and somewhere along the way, many of
             them stop doing that well. Sometimes it's scale. Sometimes it's legacy
             infrastructure. Sometimes it's just a culture that never learned to
             question the way things are done. I believe data and technology exist to
