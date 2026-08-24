@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bruno Tosi — AI adoption, automation and process</title>
+<meta name="description" content="Bruno Tosi — I work on getting AI actually used inside organizations. Toronto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F0EC;
+    --paper-deep:#E7E5DF;
+    --ink:#16191D;
+    --ink-soft:#4A5157;
+    --blue:#2C4A6E;
+    --hivis:#EFC00C;
+    --rule:#C9C6BD;
+    --max:1120px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Newsreader',Georgia,serif;
+    font-size:18px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+
+  /* ---------- header ---------- */
+  header{
+    border-bottom:1px solid var(--rule);
+    position:sticky;top:0;z-index:20;
+    background:rgba(241,240,236,.92);
+    backdrop-filter:blur(8px);
+  }
+  .bar{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:24px;padding:18px 0;
+  }
+  .mark{
+    font-family:'Archivo',sans-serif;
+    font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    font-size:14px;
+  }
+  .bar nav{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    display:flex;gap:22px;
+  }
+  .bar nav a{color:var(--ink-soft);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+  .bar nav a:hover{color:var(--ink);border-bottom-color:var(--hivis)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 72px;border-bottom:1px solid var(--rule)}
+  .hero h1{
+    font-family:'Archivo',sans-serif;
+    font-weight:600;
+    font-size:clamp(38px,6.4vw,76px);
+    line-height:1.02;
+    letter-spacing:-.025em;
+    max-width:16ch;
+  }
+  .mark-hl{position:relative;display:inline;white-space:nowrap}
+  .mark-hl::after{
+    content:"";position:absolute;left:-.06em;right:-.06em;
+    bottom:.06em;height:.34em;
+    background:var(--hivis);
+    z-index:-1;
+    transform:rotate(-.5deg);
+    clip-path:polygon(0 6%,100% 0,99.4% 92%,.6% 100%);
+  }
+  .hero h1 span{position:relative;z-index:1}
+
+  .lede{
+    margin-top:34px;max-width:56ch;
+    font-size:20px;line-height:1.6;color:var(--ink-soft);
+  }
+  .lede strong{color:var(--ink);font-weight:500}
+
+  .hero-meta{
+    margin-top:38px;display:flex;flex-wrap:wrap;gap:10px 28px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);
+  }
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:76px 0;border-bottom:1px solid var(--rule)}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--blue);
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:34px;
+  }
+  .eyebrow::before{
+    content:"";width:26px;height:1px;background:var(--blue);flex:none;
+  }
+  h2{
+    font-family:'Archivo',sans-serif;font-weight:600;
+    font-size:clamp(26px,3.4vw,38px);
+    letter-spacing:-.02em;line-height:1.12;
+    max-width:22ch;margin-bottom:14px;
+  }
+
+  /* ---------- approach ---------- */
+  .approach{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:44px}
+  .approach h3{
+    font-family:'Archivo',sans-serif;font-weight:600;font-size:19px;
+    letter-spacing:-.01em;margin-bottom:10px;
+  }
+  .approach p{font-size:17px;color:var(--ink-soft);line-height:1.6}
+  .approach .num{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    color:var(--blue);letter-spacing:.1em;display:block;margin-bottom:14px;
+  }
+
+  /* ---------- work ---------- */
+  .project{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+    gap:56px;padding:44px 0;border-top:1px solid var(--rule);
+  }
+  .project:first-of-type{border-top:none;padding-top:8px}
+  .project h3{
+    font-family:'Archivo',sans-serif;font-weight:600;
+    font-size:24px;letter-spacing:-.015em;line-height:1.2;margin-bottom:12px;
+  }
+  .stack{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;
+    line-height:1.9;color:var(--ink-soft);letter-spacing:.03em;
+  }
+  .stack span{display:block}
+  .stack .k{color:var(--blue)}
+  .pbody p{margin-bottom:16px;color:var(--ink-soft)}
+  .pbody p:last-child{margin-bottom:0}
+  .pbody p strong{color:var(--ink);font-weight:500}
+  .outcome{
+    border-left:2px solid var(--hivis);
+    padding-left:16px;
+    font-size:17px;
+  }
+
+  /* ---------- currently ---------- */
+  .now{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 56px;margin-top:8px}
+  .now-item{display:flex;gap:16px;align-items:flex-start}
+  .dot{width:7px;height:7px;background:var(--hivis);border-radius:50%;margin-top:11px;flex:none}
+  .now-item h3{font-family:'Archivo',sans-serif;font-weight:600;font-size:17px;margin-bottom:4px}
+  .now-item p{font-size:16.5px;color:var(--ink-soft);line-height:1.55}
+
+  /* ---------- contact ---------- */
+  .contact{padding:76px 0 96px;border-bottom:none}
+  .contact h2{max-width:20ch}
+  .links{
+    margin-top:28px;display:flex;flex-wrap:wrap;gap:14px 32px;
+    font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.03em;
+  }
+  .links a{
+    color:var(--ink);text-decoration:none;
+    border-bottom:1px solid var(--rule);padding-bottom:3px;
+  }
+  .links a:hover{border-bottom-color:var(--hivis)}
+
+  footer{
+    padding:26px 0 40px;
+    font-family:'IBM Plex Mono',monospace;font-size:11px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);
+    border-top:1px solid var(--rule);
+  }
+
+  a:focus-visible,nav a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .approach{grid-template-columns:1fr;gap:34px}
+    .project{grid-template-columns:1fr;gap:22px}
+    .now{grid-template-columns:1fr;gap:28px}
+    .hero{padding:64px 0 56px}
+    section{padding:56px 0}
+    .bar nav{gap:16px}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 22px}
+    .bar nav a:nth-child(1){display:none}
+    body{font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="mark">Bruno&nbsp;Tosi</div>
+    <nav>
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#now">Currently</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Most tools in a business work fine. They just <span class="mark-hl"><span>sit there unused.</span></span></h1>
+    <p class="lede">I work on the other half of that problem. <strong>Finding where the work actually breaks, building something that fixes it, and staying with it until people use it.</strong> Seven years running technology adoption inside large regulated institutions, nine years coordinating construction projects, and a daily habit of building with AI rather than reading about it.</p>
+    <div class="hero-meta">
+      <span>Toronto, Canada</span>
+      <span>AI adoption &amp; automation</span>
+      <span>Portuguese · English · Spanish</span>
+    </div>
+  </div>
+
+  <section id="approach">
+    <div class="eyebrow">How I work</div>
+    <h2>The technology is rarely the hard part.</h2>
+    <div class="approach">
+      <div>
+        <span class="num">Before the tool</span>
+        <h3>Find the friction</h3>
+        <p>Sit with the team and map how the work really flows, not how the process document says it does. The gap between those two is where the hours go.</p>
+      </div>
+      <div>
+        <span class="num">Then build</span>
+        <h3>Make something small that works</h3>
+        <p>A short automation that removes one real annoyance beats a platform nobody opens. Ship it, watch what happens, change what didn't land.</p>
+      </div>
+      <div>
+        <span class="num">And keep going</span>
+        <h3>Measure honestly</h3>
+        <p>Most rollouts can't answer whether anyone is actually using the thing. Decide what to track, instrument it, and report it even when the number is disappointing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="eyebrow">Selected work</div>
+    <h2>Things I built because something was slower than it needed to be.</h2>
+
+    <div class="project">
+      <div>
+        <h3>Closing coordination dashboard</h3>
+        <div class="stack">
+          <span><span class="k">Built with</span> React, TypeScript</span>
+          <span><span class="k">AI</span> Anthropic API</span>
+          <span><span class="k">Deployed</span> Vercel</span>
+          <span><span class="k">Status</span> Live</span>
+        </div>
+      </div>
+      <div class="pbody">
+        <p>Real estate closings run on a sequence of documents, dates and handoffs between parties who don't share a system. Things slip because nobody owns the whole picture, and the person who notices is usually the client.</p>
+        <p>I built a dashboard that tracks a closing end to end, with an AI layer that reads the incoming detail and produces a plain summary of where a file actually stands and what is outstanding. It replaced the mental checklist I had been carrying with something a person could open and understand in ten seconds.</p>
+        <p class="outcome"><strong>Shared publicly and picked up by the CEO of Ownright</strong>, a Canadian real estate law firm working on the same problem from the legal side.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <h3>Operations platform on Microsoft Power Platform</h3>
+        <div class="stack">
+          <span><span class="k">Data</span> SharePoint Lists</span>
+          <span><span class="k">Automation</span> Power Automate</span>
+          <span><span class="k">Interface</span> Power Apps</span>
+          <span><span class="k">Reporting</span> Power BI</span>
+          <span><span class="k">AI</span> Python digest, Anthropic API</span>
+        </div>
+      </div>
+      <div class="pbody">
+        <p>An operations workflow held together by spreadsheets, email threads and one person's memory. Status was only knowable by asking, which meant it was usually out of date by the time anyone acted on it.</p>
+        <p>I designed and built a connected system on the Microsoft stack: structured data in SharePoint Lists, automated workflows handling the repetitive movement between steps, a Power Apps interface so capture happened once at the source, and Power BI reporting on top. A Python digest with an AI integration summarises activity into something readable rather than another dashboard to interpret.</p>
+        <p class="outcome"><strong>Manual tracking removed entirely.</strong> The point was never the tooling. It was that entering information once, in the place the work already happens, is the only version people stick with.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <div>
+        <h3>Canadian fuel price analysis</h3>
+        <div class="stack">
+          <span><span class="k">Language</span> Python</span>
+          <span><span class="k">Tools</span> Pandas, NumPy</span>
+          <span><span class="k">Scope</span> 2000–2026, 82 cities</span>
+          <span><span class="k">Output</span> 132 engineered features</span>
+        </div>
+      </div>
+      <div class="pbody">
+        <p>Twenty-six years of weekly Canadian fuel prices across 82 cities, joined against oil benchmarks, currency, carbon pricing and supply-disruption events, to test how quickly prices actually respond to the things people assume drive them.</p>
+        <p>Most of the work was not modelling. It was deciding what the unit of analysis should be, building an event window that made sense, and getting the data honest enough to draw a conclusion from.</p>
+        <p class="outcome"><strong>Ongoing.</strong> Currently extending it to country-level features for a cross-border comparison.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="now">
+    <div class="eyebrow">Currently</div>
+    <h2>What I'm building toward.</h2>
+    <div class="now">
+      <div class="now-item">
+        <div class="dot"></div>
+        <div>
+          <h3>AI governance</h3>
+          <p>Working toward the IAPP AI Governance Professional certification. Responsible use, privacy and risk frameworks are becoming part of enablement work rather than a separate conversation, particularly in regulated environments.</p>
+        </div>
+      </div>
+      <div class="now-item">
+        <div class="dot"></div>
+        <div>
+          <h3>Lean Six Sigma Green Belt</h3>
+          <p>IASSC. Most of the value in automating a process comes from knowing where the waste actually is before anything gets built. This is the formal version of an instinct I already work from.</p>
+        </div>
+      </div>
+      <div class="now-item">
+        <div class="dot"></div>
+        <div>
+          <h3>Bachelor of Commerce</h3>
+          <p>Business Technology Management at Athabasca University, part time alongside work.</p>
+        </div>
+      </div>
+      <div class="now-item">
+        <div class="dot"></div>
+        <div>
+          <h3>Data Science Diploma</h3>
+          <p>BrainStation, completed February 2026. Python, SQL, machine learning, analysis and visualization.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="eyebrow">Get in touch</div>
+    <h2>If you're working on getting AI actually used, I'd like to hear about it.</h2>
+    <div class="links">
+      <a href="mailto:bfntosi@gmail.com">bfntosi@gmail.com</a>
+      <a href="https://www.linkedin.com/in/brunotosi" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/bfntosi" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <footer>Bruno Tosi · Toronto</footer>
+
+</div>
+
+</body>
+</html>

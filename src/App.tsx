@@ -1,18 +1,18 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import About from './components/About'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
+import Approach from './components/Approach'
+import Work from './components/Work'
+import Currently from './components/Currently'
 import Contact from './components/Contact'
 
 export default function App() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-paper">
       <Nav />
       <Hero />
-      <About />
-      <Projects />
-      <Skills />
+      <Approach />
+      <Work />
+      <Currently />
       <Contact />
     </div>
   )

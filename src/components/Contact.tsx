@@ -1,37 +1,34 @@
+import { contactLinks, contactHeading, footerText } from '../content/contact'
+
 export default function Contact() {
   return (
-    <section id="contact" className="hero-bg py-28 px-6">
-      <div className="max-w-3xl mx-auto text-center">
-        <p className="text-accent text-xs font-semibold tracking-[0.25em] uppercase mb-4">
-          Contact
-        </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 tracking-tight">
-          Let's Work Together
-        </h2>
-        <p className="text-slate-400 text-lg mb-14 max-w-xl mx-auto leading-relaxed">
-          Open to conversations about data, proptech, product, and building
-          things that actually serve people.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a
-            href="mailto:bfntosi@gmail.com"
-            className="border border-accent text-accent px-8 py-3 text-sm font-semibold tracking-wide hover:bg-accent hover:text-navy transition-all duration-200"
-          >
-            bfntosi@gmail.com
-          </a>
-          <a
-            href="https://www.linkedin.com/in/bruno-ftosi/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-slate-600 text-slate-300 px-8 py-3 text-sm font-semibold tracking-wide hover:border-accent hover:text-accent transition-all duration-200"
-          >
-            LinkedIn →
-          </a>
+    <>
+      <section id="contact" className="py-19 pb-24 px-8">
+        <div className="max-w-[1120px] mx-auto">
+          <p className="eyebrow flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-blue mb-[34px]">
+            Get in touch
+          </p>
+          <h2 className="font-sans font-semibold text-[clamp(26px,3.4vw,38px)] tracking-[-0.02em] leading-[1.12] max-w-[20ch] text-ink">
+            {contactHeading}
+          </h2>
+          <div className="mt-7 flex flex-wrap gap-x-8 gap-y-3.5 font-mono text-sm tracking-[0.03em]">
+            {contactLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                className="text-ink border-b border-rule hover:border-hivis pb-[3px] no-underline"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-      <p className="text-center text-slate-600 text-xs mt-20">
-        © 2025 Bruno Tosi
-      </p>
-    </section>
+      </section>
+      <footer className="border-t border-rule px-8 py-6 pb-10 font-mono text-[11px] tracking-[0.08em] uppercase text-ink-soft">
+        <div className="max-w-[1120px] mx-auto">{footerText}</div>
+      </footer>
+    </>
   )
 }

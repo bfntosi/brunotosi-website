@@ -1,47 +1,38 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-const links = ['About', 'Projects', 'Skills', 'Contact']
+const links = [
+  { label: 'Approach', href: '#approach' },
+  { label: 'Work', href: '#work' },
+  { label: 'Currently', href: '#now' },
+  { label: 'Contact', href: '#contact' },
+]
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   const handleLinkClick = () => setMenuOpen(false)
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-navy/95 backdrop-blur-sm shadow-lg' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center">
-        <a
-          href="#"
-          className="text-white font-semibold text-base tracking-tight hover:text-accent-light transition-colors duration-200"
-        >
-          Bruno Tosi
+    <header className="sticky top-0 z-50 border-b border-rule bg-paper/90 backdrop-blur-sm">
+      <div className="max-w-[1120px] mx-auto px-8 py-[18px] flex items-baseline justify-between gap-6">
+        <a href="#" className="font-sans font-bold text-sm tracking-[0.14em] uppercase text-ink">
+          Bruno&nbsp;Tosi
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-[22px] font-mono text-xs tracking-[0.08em] uppercase">
           {links.map((link) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
-              className="text-slate-400 hover:text-accent-light transition-colors duration-200 text-sm font-medium"
+              key={link.href}
+              href={link.href}
+              className="text-ink-soft hover:text-ink border-b border-transparent hover:border-hivis pb-[2px] transition-colors duration-200"
             >
-              {link}
+              {link.label}
             </a>
           ))}
-        </div>
+        </nav>
 
         <button
-          className="md:hidden text-slate-300 hover:text-white transition-colors p-1"
+          className="md:hidden text-ink-soft hover:text-ink transition-colors p-1"
           onClick={() => setMenuOpen((o) => !o)}
           aria-label="Toggle menu"
         >
@@ -61,19 +52,19 @@ export default function Nav() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden bg-navy-mid border-t border-slate-700/50 px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-paper-deep border-t border-rule px-8 py-4 flex flex-col gap-4 font-mono text-xs tracking-[0.08em] uppercase">
           {links.map((link) => (
             <a
-              key={link}
-              href={`#${link.toLowerCase()}`}
+              key={link.href}
+              href={link.href}
               onClick={handleLinkClick}
-              className="text-slate-300 hover:text-accent-light transition-colors text-sm font-medium py-1"
+              className="text-ink-soft hover:text-ink py-1"
             >
-              {link}
+              {link.label}
             </a>
           ))}
         </div>
       )}
-    </nav>
+    </header>
   )
 }

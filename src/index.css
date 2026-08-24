@@ -1,11 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0d1f35;
-  --color-navy-mid: #162844;
-  --color-accent: #14b8a6;
-  --color-accent-light: #2dd4bf;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-paper: #f1f0ec;
+  --color-paper-deep: #e7e5df;
+  --color-ink: #16191d;
+  --color-ink-soft: #4a5157;
+  --color-blue: #2c4a6e;
+  --color-hivis: #efc00c;
+  --color-rule: #c9c6bd;
+  --font-sans: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 html {
@@ -14,36 +19,65 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
+.mark-hl {
+  position: relative;
+  z-index: 0;
+  display: inline;
+  white-space: nowrap;
+}
+
+.mark-hl::after {
+  content: '';
+  position: absolute;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.06em;
+  height: 0.34em;
+  background: var(--color-hivis);
+  z-index: -1;
+  transform: rotate(-0.5deg);
+  clip-path: polygon(0 6%, 100% 0, 99.4% 92%, 0.6% 100%);
+}
+
+.mark-hl > span {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--color-blue);
+  flex: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.7s ease-out forwards;
-}
-
-.animate-fade-up-delay {
-  animation: fadeUp 0.7s ease-out 0.15s forwards;
-  opacity: 0;
-}
-
-.animate-fade-up-delay-2 {
-  animation: fadeUp 0.7s ease-out 0.3s forwards;
-  opacity: 0;
-}
-
-.hero-bg {
-  background: radial-gradient(ellipse at 65% 45%, #162844 0%, #0d1f35 65%);
 }

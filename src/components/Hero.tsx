@@ -1,29 +1,24 @@
+import { hero } from '../content/hero'
+
 export default function Hero() {
   return (
-    <section className="hero-bg min-h-screen flex items-center justify-center px-6 pt-20">
-      <div className="max-w-4xl mx-auto text-center">
-        <p className="animate-fade-up text-accent text-xs font-semibold tracking-[0.25em] uppercase mb-8">
-          Data &nbsp;·&nbsp; Proptech &nbsp;·&nbsp; AI
-        </p>
-        <h1 className="animate-fade-up-delay text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight tracking-tight mb-8">
-          Systems were built to serve people.{' '}
-          <span className="text-accent-light">
-            I&nbsp;help make sure they still do.
-          </span>
-        </h1>
-        <p className="animate-fade-up-delay-2 text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
-          I use data, technology, and operational experience to cut through
-          complexity and help organizations make better decisions, faster.
-        </p>
-        <div className="animate-fade-up-delay-2">
-          <a
-            href="#projects"
-            className="inline-block border border-accent text-accent px-8 py-3 text-sm font-semibold tracking-widest uppercase hover:bg-accent hover:text-navy transition-all duration-200"
-          >
-            See My Work
-          </a>
-        </div>
+    <div className="max-w-[1120px] mx-auto px-8 pt-24 pb-18 border-b border-rule">
+      <h1 className="font-sans font-semibold text-[clamp(38px,6.4vw,76px)] leading-[1.02] tracking-[-0.025em] max-w-[16ch] text-ink">
+        {hero.heading.before}
+        <span className="mark-hl">
+          <span>{hero.heading.highlight}</span>
+        </span>
+      </h1>
+      <p className="mt-[34px] max-w-[56ch] text-xl leading-[1.6] text-ink-soft">
+        {hero.lede.before}
+        <strong className="text-ink font-medium">{hero.lede.strong}</strong>
+        {hero.lede.after}
+      </p>
+      <div className="mt-[38px] flex flex-wrap gap-x-7 gap-y-2.5 font-mono text-xs tracking-[0.06em] uppercase text-ink-soft">
+        {hero.meta.map((item) => (
+          <span key={item}>{item}</span>
+        ))}
       </div>
-    </section>
+    </div>
   )
 }
