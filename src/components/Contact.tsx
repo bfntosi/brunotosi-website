@@ -1,9 +1,20 @@
 import { contactLinks, contactHeading, footerText } from '../content/contact'
+import { useInView } from '../hooks/useInView'
 
 export default function Contact() {
+  const { ref, inView } = useInView<HTMLElement>()
+
   return (
     <>
-      <section id="contact" className="py-19 pb-24 px-8">
+      <section
+        ref={ref}
+        id="contact"
+        className={`py-19 pb-24 px-8 ${
+          inView
+            ? 'transition-[opacity,transform] duration-500 ease-out opacity-100 translate-y-0'
+            : 'opacity-0 translate-y-4'
+        }`}
+      >
         <div className="max-w-[1120px] mx-auto">
           <p className="eyebrow flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-blue mb-[34px]">
             Get in touch

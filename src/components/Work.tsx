@@ -1,9 +1,20 @@
 import { projects } from '../content/work'
 import type { Project } from '../content/types'
+import { useInView } from '../hooks/useInView'
 
 export default function Work() {
+  const { ref, inView } = useInView<HTMLElement>()
+
   return (
-    <section id="work" className="py-19 px-8 border-b border-rule">
+    <section
+      ref={ref}
+      id="work"
+      className={`py-19 px-8 border-b border-rule ${
+        inView
+          ? 'transition-[opacity,transform] duration-500 ease-out opacity-100 translate-y-0'
+          : 'opacity-0 translate-y-4'
+      }`}
+    >
       <div className="max-w-[1120px] mx-auto">
         <p className="eyebrow flex items-center gap-3 font-mono text-[11px] tracking-[0.16em] uppercase text-blue mb-[34px]">
           Selected work
