@@ -90,3 +90,20 @@ Quality floor, not negotiable: responsive to mobile, visible keyboard focus, red
 - linkedin.com/in/bruno-ftosi/
 - github.com/bfntosi
 - Portuguese (native), English (fluent), Spanish (conversational)
+
+## Current status
+
+Branch: rbc-revision. Design port from the static file is
+complete and pushed. Site is React, Vite and TypeScript.
+Copy lives in src/content/ as typed data files.
+
+Pending:
+- Copy pass on hero lede, third approach block, and the
+  Currently section. Copy currently on the site is
+  placeholder carried over from the static file.
+- Third project to be added to src/content/work.ts. It is
+  an agent over Toronto building permit data, not yet built.
+
+Context: this revision is aimed at a hiring manager for an
+agentic AI product role. Agent vocabulary and clear written
+documentation matter more than visual polish.
