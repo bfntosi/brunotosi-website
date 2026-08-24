@@ -13,7 +13,7 @@ export const approachBlocks: ApproachBlock[] = [
   },
   {
     num: 'And keep going',
-    heading: 'Measure honestly',
-    body: "Most rollouts can't answer whether anyone is actually using the thing. Decide what to track, instrument it, and report it even when the number is disappointing.",
+    heading: 'Measure it, then write it down',
+    body: 'Most rollouts cannot answer whether anyone is using the thing. Decide what to track, instrument it, report it even when the number is disappointing. Then document how it works somewhere the next person can find. That part gets skipped, and it is usually why something quietly stops being used six months later.',
   },
 ]

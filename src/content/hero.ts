@@ -8,7 +8,7 @@ export const hero = {
     strong:
       'Finding where the work actually breaks, building something that fixes it, and staying with it until people use it.',
     after:
-      ' Seven years running technology adoption inside large regulated institutions, nine years coordinating construction projects, and a daily habit of building with AI rather than reading about them.',
+      ' Seven years running technology adoption inside large regulated institutions. Nine years in construction, six coordinating commercial builds and the rest running my own. A daily habit of building agents and automations rather than reading about them.',
   },
-  meta: ['Toronto, Canada', 'AI adoption & automation', 'Portuguese · English · Spanish'],
+  meta: ['Toronto, Canada', 'AI enablement, agents and governance', 'Portuguese · English · Spanish'],
 }
