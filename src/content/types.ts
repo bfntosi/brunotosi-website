@@ -1,6 +1,7 @@
 export interface StackEntry {
   label: string
   value: string
+  href?: string
 }
 
 export interface ProjectOutcome {

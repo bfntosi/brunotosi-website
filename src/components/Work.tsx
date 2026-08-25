@@ -42,9 +42,21 @@ function ProjectRow({ project, first }: { project: Project; first: boolean }) {
           {project.title}
         </h3>
         <div className="font-mono text-[11.5px] leading-[1.9] tracking-[0.03em] text-ink-soft">
-          {project.stack.map((entry) => (
-            <span key={entry.label} className="block">
-              <span className="text-blue">{entry.label}</span> {entry.value}
+          {project.stack.map((entry, idx) => (
+            <span key={idx} className="block">
+              <span className="text-blue">{entry.label}</span>{' '}
+              {entry.href ? (
+                <a
+                  href={entry.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ink border-b border-rule hover:border-hivis pb-[1px] no-underline"
+                >
+                  {entry.value}
+                </a>
+              ) : (
+                entry.value
+              )}
             </span>
           ))}
         </div>
